@@ -10,6 +10,11 @@ const WEB_DIST = path.join(__dirname, "../../web/dist");
 export function createApp(): Express {
   const app = express();
 
+  // Render (and most PaaS hosts) terminate TLS at a proxy and forward requests
+  // to this process over plain HTTP. Without this, req.secure is always false,
+  // and express-session silently refuses to set a `Secure` cookie on login.
+  app.set("trust proxy", 1);
+
   app.use(express.json());
   app.use(
     session({
