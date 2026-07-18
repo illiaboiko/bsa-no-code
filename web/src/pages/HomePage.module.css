@@ -1,0 +1,164 @@
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 27, 61, 0.75) 0%, rgba(16, 27, 61, 0.55) 55%, rgba(16, 27, 61, 0.75) 100%),
+    url("/images/hero.jpg") center / cover no-repeat;
+  padding-block: var(--space-8) var(--space-8);
+  color: var(--color-white);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+}
+
+.heroTitle {
+  color: var(--color-white);
+  font-size: var(--font-size-4xl);
+  max-width: 20ch;
+}
+
+.heroSubtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-gray-200);
+  max-width: 50ch;
+}
+
+.heroInner > form {
+  width: 100%;
+  max-width: 1000px;
+  color: var(--color-gray-900);
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.sectionHeader {
+  margin-bottom: var(--space-6);
+}
+
+.sectionHeader p {
+  color: var(--color-gray-500);
+  margin-top: var(--space-2);
+}
+
+.sectionCta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.destinationGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.destinationCard {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.destinationCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.destinationCard:hover img {
+  transform: scale(1.06);
+}
+
+.destinationOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: linear-gradient(180deg, rgba(16, 27, 61, 0) 40%, rgba(16, 27, 61, 0.85) 100%);
+  color: var(--color-white);
+}
+
+.destinationName {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.destinationCount {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-200);
+}
+
+.apartmentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.benefits {
+  background: var(--color-navy-100);
+}
+
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.benefitCard {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.benefitIcon {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-2);
+}
+
+.benefitCard p {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 1024px) {
+  .destinationGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .apartmentGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefitsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heroTitle {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .destinationGrid,
+  .apartmentGrid,
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+  }
+}

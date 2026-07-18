@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Note: SQLite has no native enum support in Prisma, so `type`/`status` are
+// plain strings constrained by the TypeScript union types in src/types.
+
+model Apartment {
+  id               Int      @id @default(autoincrement())
+  name             String
+  city             String
+  country          String
+  type             String // "Apartment" | "Studio" | "Villa" | "Loft"
+  pricePerNight    Float
+  maxGuests        Int
+  rating           Float
+  shortDescription String
+  description      String
+  amenities        String // JSON-encoded string[]
+  images           String // JSON-encoded string[]
+  featured         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  reviews  Review[]
+  bookings Booking[]
+
+  @@index([city])
+  @@index([type])
+}
+
+model Review {
+  id          Int      @id @default(autoincrement())
+  apartmentId Int
+  authorName  String
+  rating      Float
+  comment     String
+  createdAt   DateTime @default(now())
+
+  apartment Apartment @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+
+  @@index([apartmentId])
+}
+
+model Destination {
+  id             Int    @id @default(autoincrement())
+  name           String
+  country        String
+  image          String
+  apartmentCount Int    @default(0)
+}
+
+model Booking {
+  id            Int      @id @default(autoincrement())
+  bookingNumber String   @unique
+  apartmentId   Int
+  guestName     String
+  guestEmail    String
+  guestPhone    String
+  checkIn       DateTime
+  checkOut      DateTime
+  guests        Int
+  totalPrice    Float
+  status        String   @default("pending") // "pending" | "confirmed" | "cancelled"
+  createdAt     DateTime @default(now())
+
+  apartment Apartment @relation(fields: [apartmentId], references: [id])
+
+  @@index([status])
+  @@index([guestName])
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.env
+*.local
+
+# sqlite db
+server/prisma/*.db
+server/prisma/*.db-journal
+
+# editor/OS
+.DS_Store
